@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Para el amor de mi vida ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Arial', sans-serif;
+  background: linear-gradient(135deg, #ff4d6d, #ff758f);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  color: #444;
+}
+
+.contenedor {
+  background: #fff5f7;
+  border-radius: 20px;
+  padding: 25px;
+  max-width: 420px;
+  width: 90%;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+}
+
+h2 {
+  color: #e63946;
+  margin-bottom: 10px;
+}
+
+.mensaje {
+  font-size: 16px;
+  line-height: 1.6;
+  margin-bottom: 15px;
+}
+
+.arbol {
+  position: relative;
+  width: 200px;
+  height: 220px;
+  margin: 0 auto 15px;
+}
+
+.corazon {
+  position: absolute;
+  color: red;
+  font-size: 18px;
+  animation: latido 1.5s infinite;
+}
+
+@keyframes latido {
+  0% { transform: scale(1); opacity: 0.9; }
+  50% { transform: scale(1.3); opacity: 1; }
+  100% { transform: scale(1); opacity: 0.9; }
+}
+
+.tronco {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 25px;
+  height: 70px;
+  background: #8d5524;
+  border-radius: 10px;
+}
+
+.contador {
+  margin-top: 10px;
+  font-weight: bold;
+  color: #d62828;
+  font-size: 15px;
+}
+
+footer {
+  margin-top: 10px;
+  font-style: italic;
+  color: #b5179e;
+}
+</style>
+</head>
+
+<body>
+
+<div class="contenedor">
+  <h2>Para el amor de mi vida:</h2>
+
+  <div class="mensaje">
+    Si pudiera elegir un lugar seguro,<br>
+    sería a tu lado.<br><br>
+    Cuanto más tiempo estoy contigo,<br>
+    más te amo.
+  </div>
+
+  <!-- 🌳 ÁRBOL DE CORAZONES -->
+  <div class="arbol">
+    <div class="tronco"></div>
+
+    <span class="corazon" style="top:20px; left:60px;">❤️</span>
+    <span class="corazon" style="top:30px; left:90px;">❤️</span>
+    <span class="corazon" style="top:20px; left:120px;">❤️</span>
+
+    <span class="corazon" style="top:55px; left:45px;">❤️</span>
+    <span class="corazon" style="top:55px; left:85px;">❤️</span>
+    <span class="corazon" style="top:55px; left:125px;">❤️</span>
+
+    <span class="corazon" style="top:90px; left:60px;">❤️</span>
+    <span class="corazon" style="top:90px; left:110px;">❤️</span>
+
+    <span class="corazon" style="top:125px; left:85px;">❤️</span>
+  </div>
+
+  <div class="contador" id="contador"></div>
+
+  <footer>— I Love You 💕 —</footer>
+</div>
+
+<!-- 🎶 MÚSICA SUAVE -->
+<audio autoplay loop>
+  <source src="https://cdn.pixabay.com/audio/2022/03/15/audio_9c65e7f5c0.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+/* 📅 FECHA: 4 DE MAYO DE 2025 */
+const inicio = new Date(2025, 4, 4, 0, 0, 0);
+
+function actualizarContador() {
+  const ahora = new Date();
+  let diferencia = ahora - inicio;
+
+  let segundos = Math.floor(diferencia / 1000);
+  let minutos = Math.floor(segundos / 60);
+  let horas = Math.floor(minutos / 60);
+  let dias = Math.floor(horas / 24);
+
+  horas %= 24;
+  minutos %= 60;
+  segundos %= 60;
+
+  document.getElementById("contador").innerHTML =
+    `Mi amor por ti comenzó hace…<br>
+     ${dias} días ${horas} horas ${minutos} minutos ${segundos} segundos`;
+}
+
+setInterval(actualizarContador, 1000);
+actualizarContador();
+</script>
+
+</body>
+</html>
